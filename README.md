@@ -8,7 +8,7 @@ Application code uses strict TypeScript: React in `src/`, the local Node runtime
 
 `npm run typecheck` checks all application code without emitting files. `npm run build` requires that check before bundling, so both GitHub validation and Cloudflare Builds reject type errors. Vite and Wrangler emit JavaScript; `tsx` runs the local Node server and lets the existing JavaScript regression tests import TypeScript. Build utilities and tests remain JavaScript.
 
-Use Node.js 22 or later. Run `npm ci` and `npm run build`. Copy `.env.example` to `.env`, supply a domain-restricted Resend sending key, and run `npm start` to serve the frontend and contact endpoint together at http://127.0.0.1:4173/.
+Use Node.js 22.12 or later (required by Wrangler and Miniflare). Run `npm ci` and `npm run build`. Copy `.env.example` to `.env`, supply a domain-restricted Resend sending key, and run `npm start` to serve the frontend and contact endpoint together at http://127.0.0.1:4173/.
 
 `npm run dev` and `npm run preview` serve frontend assets only. Use `npm start` for email checks. Never put credentials in VITE variables or client code. The configured local `.env` is gitignored and excluded from archives.
 
